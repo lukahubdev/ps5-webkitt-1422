@@ -1,46 +1,25 @@
 <!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#020907"><title>ManLapse | WebKit 14.22</title>
-<link rel="stylesheet" href="style.css"></head>
-<body>
-<canvas id="matrix"></canvas><div class="scanlines"></div>
-<main class="shell">
-<header><span class="led"></span> MANLAPSE <span class="muted">/ WEBKIT 14.22</span><span class="push" id="clock">--:--:--</span></header>
-<section class="hero">
-<div class="logo">MANLAPSE</div><div class="sub">PLAY HAS LIMITS. SYSTEMS HAVE SIGNALS.</div>
-<div class="badge">FIRMWARE PROFILE <b>14.22</b> <i id="browserState">BROWSER READY</i></div>
-<nav>
-<button class="nav active" data-panel="overview">OVERVIEW</button>
-<button class="nav" data-panel="diagnostics">DIAGNOSTICS</button>
-<button class="nav" data-panel="payloads">PAYLOAD INSPECTOR</button>
-<button class="nav" data-panel="evidence">EVIDENCE</button>
-</nav>
-</section>
-<section class="panel show" id="overview">
-<div class="grid">
-<article class="card"><small>WEBKIT RUNTIME</small><strong id="runtime">NOT CHECKED</strong><p>Browser capability checks; no exploit stages.</p></article>
-<article class="card"><small>OFFSETS PROFILE</small><strong>UNVERIFIED</strong><p>14.22 catalog has no verified addresses loaded.</p></article>
-<article class="card"><small>KERNEL ACCESS</small><strong class="amber">BLOCKED</strong><p>Evidence package reports no demonstrated kernel R/W.</p></article>
-<article class="card"><small>ELF HANDLING</small><strong>METADATA ONLY</strong><p>Header, architecture, segments and hash inspection.</p></article>
-</div>
-<div class="actions"><button id="runQuick">RUN QUICK DIAGNOSTICS</button><button id="openPayloads">OPEN PAYLOAD INSPECTOR</button></div>
-</section>
-<section class="panel" id="diagnostics">
-<div class="section-title">BROWSER DIAGNOSTICS <span>NON-DESTRUCTIVE</span></div>
-<div class="actions"><button id="runDiag">RUN DIAGNOSTICS</button><button id="clearLog">CLEAR LOG</button></div>
-<div class="results" id="diagResults"><p class="muted">No diagnostics have been run.</p></div>
-</section>
-<section class="panel" id="payloads">
-<div class="section-title">LOCAL FILE INSPECTOR <span>NO EXECUTION / NO TRANSFER</span></div>
-<p class="muted">Selecione arquivos ou uma pasta local para inventário. O navegador só lê os arquivos escolhidos e mostra metadados.</p>
-<div class="actions"><label class="filebtn">SELECT FILES<input id="fileInput" type="file" multiple></label><label class="filebtn">SELECT PAYLOADS FOLDER<input id="folderInput" type="file" webkitdirectory multiple></label></div>
-<div id="fileResults" class="results"><p class="muted">Nenhum arquivo selecionado.</p></div>
-</section>
-<section class="panel" id="evidence">
-<div class="section-title">EVIDENCE LEDGER <span>CLAIMS VS. CONFIRMATION</span></div>
-<div id="evidenceList" class="evidence-list"></div>
-</section>
-<section class="console"><div class="console-head">▸ SYSTEM CONSOLE <span id="consoleCount">0 EVENTS</span></div><div id="log" aria-live="polite"></div></section>
-<footer><span>MBHUB // MANLAPSE</span><span>LOCAL RESEARCH UI · NO CODE EXECUTION</span></footer>
-</main><script src="js/app.js"></script></body></html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ManLapse — Index Autoloader</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#020907;color:#b9ffd5;font:12px 'Share Tech Mono';min-height:100vh;padding:24px;background-image:radial-gradient(ellipse,#07351f,#020907 65%)}
+main{max-width:850px;margin:8vh auto;border:1px solid #1d7548;background:#001009dd;padding:24px;box-shadow:0 0 35px #00ff7030}
+h1{font:700 38px Orbitron;color:#39ff91;letter-spacing:.2em;text-shadow:0 0 18px #39ff91;text-align:center}
+h2{font:14px Orbitron;color:#39ff91;letter-spacing:2px;border-bottom:1px solid #1d7548;padding-bottom:12px}
+p{color:#76a98a;line-height:1.7}.state{color:#39ff91}.row{border-bottom:1px solid #16432d;padding:10px 2px;overflow-wrap:anywhere}
+button,label{display:inline-block;background:#00190d;border:1px solid #39ff91;color:#8dffb6;padding:12px 16px;cursor:pointer;margin:8px 8px 8px 0;letter-spacing:1px}
+input{position:absolute;left:-9999px}#log{height:140px;overflow:auto;background:#000905;border:1px solid #16432d;padding:10px;color:#73c994}
+</style></head><body><main>
+<h1>MANLAPSE</h1><p style="text-align:center">WEBKIT 14.22 // LOCAL MODULE AUTOLOADER</p>
+<h2>AUTOLOADER STATUS</h2><div id="modules"></div>
+<h2>PAYLOAD INVENTORY</h2><p>Selecione a pasta /payloads para listar arquivos e calcular hashes. O navegador exige seleção explícita da pasta local.</p>
+<label>SCAN /payloads<input id="folder" type="file" webkitdirectory multiple></label><button id="reload">RELOAD MODULES</button><div id="inventory"></div>
+<h2>BOOT CONSOLE</h2><div id="log"></div>
+<p class="state">METADATA ONLY — não carrega, transfere ou executa ELF/BIN/Lua.</p>
+</main><script>
+(()=>{const $=id=>document.getElementById(id),log=s=>{const d=document.createElement('div');d.className='row';d.textContent='['+new Date().toLocaleTimeString('pt-BR',{hour12:false})+'] '+s;$('log').append(d);};
+function boot(){$('modules').innerHTML='';[['DOM',!!document.body],['Web Crypto',!!(crypto&&crypto.subtle)],['WebAssembly',typeof WebAssembly==='object'],['File API',typeof File==='function']].forEach(([n,ok])=>{const d=document.createElement('div');d.className='row';d.textContent=n+' — '+(ok?'READY':'UNAVAILABLE');$('modules').append(d);log(n+': '+(ok?'READY':'UNAVAILABLE'));});}
+$('reload').onclick=boot;
+$('folder').onchange=async e=>{ $('inventory').innerHTML='';for(const f of [...e.target.files]){let hash='unavailable';try{const b=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());hash=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch{}const d=document.createElement('div');d.className='row';d.textContent=(f.webkitRelativePath||f.name)+' | '+f.size+' bytes | SHA-256 '+hash;$('inventory').append(d);log('Inventoried '+f.name);}};
+boot();})();
+</script></body></html>
