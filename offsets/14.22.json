@@ -1,0 +1,7 @@
+{
+  "firmware": "14.22",
+  "address_semantics": "UNKNOWN",
+  "status": "NO_OFFSETS_VERIFIED",
+  "entries": [],
+  "policy": "Do not populate addresses without a source artifact, module identity, and RVA/VA/file-offset classification."
+}

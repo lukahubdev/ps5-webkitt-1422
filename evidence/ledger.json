@@ -1,0 +1,38 @@
+[
+  {
+    "topic": "Kernel R/W",
+    "status": "NOT_DEMONSTRATED",
+    "source": "evidence(1).zip:evidence/1422-status.md",
+    "note": "The source report says kernel R/W on 14.1x–14.2x has not been publicly demonstrated."
+  },
+  {
+    "topic": "Canvas getContext UAF on 14.22",
+    "status": "AUTHOR_CLAIMED_UNVERIFIED",
+    "source": "evidence(1).zip:evidence/1422-status.md",
+    "note": "The specific 14.22 patch/behavior claim is attributed to an author without independent hardware evidence."
+  },
+  {
+    "topic": "AIO/Prolapse patch",
+    "status": "AUTHOR_CLAIMED",
+    "source": "evidence(1).zip:evidence/1422-status.md",
+    "note": "The source describes a generation-id patch claim based on static analysis."
+  },
+  {
+    "topic": "OOB candidates",
+    "status": "UNVERIFIED",
+    "source": "evidence(1).zip:evidence/oob-read-candidates.md",
+    "note": "Candidates are documented; the source does not establish a public proof of the read."
+  },
+  {
+    "topic": "ROP/code execution",
+    "status": "NOT_DEMONSTRATED",
+    "source": "evidence(1).zip:evidence/jb1422-design.md",
+    "note": "The source describes later stages as blocked or dependent on unverified prerequisites."
+  },
+  {
+    "topic": "ELF execution",
+    "status": "NOT_ESTABLISHED",
+    "source": "evidence(1).zip:evidence/jb1422-design.md",
+    "note": "The source does not establish a working ELF execution chain on firmware 14.22."
+  }
+]
